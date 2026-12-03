@@ -5,31 +5,31 @@ schema_data_changes:
   - models:
     - amazon_selling_partner__order_items
     change_type: Changed field/model
-    old: An order item whose product (ASIN) is listed in more than one marketplace appears
-      once per marketplace, so its amounts are counted more than once.
-    new: Each order item appears once, with product details from the marketplace where it
-      was ordered.
+    old: An order item whose product (ASIN) is listed in more than one marketplace
+      appears once per marketplace, so its amounts are counted more than once.
+    new: Each order item appears once, with product details from the marketplace where
+      it was ordered.
     is_breaking: false
-    notes: 'If you sell the same ASIN in more than one marketplace, expect fewer rows and
-      lower summed amounts. For details, see [issue #22](https://github.com/fivetran/dbt_amazon_selling_partner/issues/22).'
+    notes: 'If you sell the same ASIN in more than one marketplace, expect fewer rows
+      and lower summed amounts. For details, see [issue #22](https://github.com/fivetran/dbt_amazon_selling_partner/issues/22).'
   - models:
     - amazon_selling_partner__item_inventory
     change_type: Changed field/model
-    old: A product listed in more than one marketplace is repeated in each of its marketplaces,
-      once for each marketplace's FBA inventory.
+    old: A product listed in more than one marketplace is repeated in each of its
+      marketplaces, once for each marketplace's FBA inventory.
     new: Each product appears once per marketplace, with FBA inventory for that marketplace
       only.
     is_breaking: false
-    notes: Expect fewer rows and lower inventory totals for products sold in more than one
-      marketplace.
+    notes: Expect fewer rows and lower inventory totals for products sold in more
+      than one marketplace.
   - models:
     - amazon_selling_partner__item_inventory
     - stg_amazon_selling_partner__fba_inventory_summary
     change_type: Removed field/model
     old: '`fullfillable_quantity` and `inblound_shipped_quantity`'
     is_breaking: true
-    notes: These misspelled columns were deprecated in v0.5.0. If you still select them, switch
-      to `fulfillable_quantity` and `inbound_shipped_quantity`.
+    notes: These misspelled columns were deprecated in v0.5.0. If you still select
+      them, switch to `fulfillable_quantity` and `inbound_shipped_quantity`.
 contributors:
 - github_handle: porkedchop
   pr_number: 23
