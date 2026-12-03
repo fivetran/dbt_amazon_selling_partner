@@ -110,12 +110,10 @@ joined as (
         fba_inventory_summary.total_researching_quantity,
         fba_inventory_summary.total_reserved_quantity,
         fba_inventory_summary.fulfillable_quantity,
-        fba_inventory_summary.fullfillable_quantity, -- Typo kept for backward compatibility. Will be removed in March 2026
         fba_inventory_summary.total_unfulfillable_quantity,
         fba_inventory_summary.pending_customer_order_quantity,
         fba_inventory_summary.pending_transshipment_quantity,
         fba_inventory_summary.fc_processing_quantity,
-        fba_inventory_summary.inblound_shipped_quantity, -- Typo kept for backward compatibility. Will be removed in March 2026
         fba_inventory_summary.inbound_shipped_quantity,
         fba_inventory_summary.inbound_receiving_quantity,
         fba_inventory_summary.inbound_working_quantity,
@@ -135,6 +133,7 @@ joined as (
     left join fba_inventory_summary 
         on fba_inventory_summary.asin = item.asin
         and fba_inventory_summary.source_relation = item.source_relation
+        and fba_inventory_summary.granularity_id = item.marketplace_id
     left join pivot_researching_quantity
         on fba_inventory_summary.inventory_summary_id = pivot_researching_quantity.inventory_summary_id
         and fba_inventory_summary.source_relation = pivot_researching_quantity.source_relation

@@ -1,3 +1,19 @@
+# dbt_amazon_selling_partner v0.8.0
+
+[PR #27](https://github.com/fivetran/dbt_amazon_selling_partner/pull/27) includes the following updates:
+
+## Schema/Data Change
+**3 total changes • 1 possible breaking change**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| amazon_selling_partner__item_inventory<br>stg_amazon_selling_partner__fba_inventory_summary<br>(Breaking) | Removed field/model | `fullfillable_quantity` and `inblound_shipped_quantity` |  | These misspelled columns were deprecated in v0.5.0. If you still select them, switch to `fulfillable_quantity` and `inbound_shipped_quantity`. |
+| amazon_selling_partner__order_items | Changed field/model | An order item whose product (ASIN) is listed in more than one marketplace appears once per marketplace, so its amounts are counted more than once. | Each order item appears once, with product details from the marketplace where it was ordered. | If you sell the same ASIN in more than one marketplace, expect fewer rows and lower summed amounts. For details, see [issue #22](https://github.com/fivetran/dbt_amazon_selling_partner/issues/22). |
+| amazon_selling_partner__item_inventory | Changed field/model | A product listed in more than one marketplace is repeated in each of its marketplaces, once for each marketplace's FBA inventory. | Each product appears once per marketplace, with FBA inventory for that marketplace only. | Expect fewer rows and lower inventory totals for products sold in more than one marketplace. |
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #23](https://github.com/fivetran/dbt_amazon_selling_partner/pull/23))
+
 # dbt_amazon_selling_partner v0.7.0
 
 [PR #26](https://github.com/fivetran/dbt_amazon_selling_partner/pull/26) includes the following updates:
